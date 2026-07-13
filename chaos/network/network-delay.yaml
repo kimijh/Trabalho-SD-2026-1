@@ -1,0 +1,29 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: gateway-order-delay
+
+spec:
+  action: delay
+  mode: all
+
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: gateway
+
+  delay:
+    latency: "500ms"
+    jitter: "0ms"
+    correlation: "0"
+
+  direction: to
+
+  target:
+    mode: all
+    selector:
+      namespaces:
+        - default
+      labelSelectors:
+        app: order-service
