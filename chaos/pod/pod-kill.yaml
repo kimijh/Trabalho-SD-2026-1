@@ -1,0 +1,15 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: order-service-pod-kill
+
+spec:
+  action: pod-kill
+
+  mode: one
+
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: order-service
